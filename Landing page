@@ -1,0 +1,588 @@
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Home from "@/pages/home";
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+import HeroSection from "@/components/HeroSection";
+import WhoWeAre from "@/components/WhoWeAre";
+import OfferingsGrid from "@/components/OfferingsGrid";
+import RequirementsChecklist from "@/components/RequirementsChecklist";
+import HowToApply from "@/components/HowToApply";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import TrustBadges from "@/components/TrustBadges";
+import FinalCTA from "@/components/FinalCTA";
+import ContactSection from "@/components/ContactSection";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <HeroSection />
+      <WhoWeAre />
+      <OfferingsGrid />
+      <RequirementsChecklist />
+      <HowToApply />
+      <WhyChooseUs />
+      <TrustBadges />
+      <FinalCTA />
+      <ContactSection />
+    </div>
+  );
+}
+
+
+
+
+
+import { Button } from "@/components/ui/button";
+import { MessageCircle, FileText } from "lucide-react";
+import heroImage from "@assets/generated_images/premium_trading_desk_setup.png";
+
+export default function HeroSection() {
+  const handleWhatsAppClick = () => {
+    window.open("https://wa.me/919319917806", "_blank");
+  };
+
+  const handlePerformanceClick = () => {
+    window.open("https://wa.me/919319917806?text=I%20want%20to%20submit%20my%20verified%20performance", "_blank");
+  };
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/85 to-background/95" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
+      
+      <div className="relative z-10 container mx-auto px-6 py-20 max-w-7xl">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-sm font-medium text-primary">Now Hiring Verified XAUUSD Traders</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-tight">
+            Manage a <span className="text-primary">$100K</span> Prop Account & Earn <span className="text-primary">$2,500+</span>/Month
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+            We're hiring a consistently profitable Gold (XAUUSD) trader under strict prop-firm rules.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+            <Button 
+              size="lg" 
+              className="text-base font-semibold px-8 min-w-[240px]"
+              onClick={handleWhatsAppClick}
+              data-testid="button-whatsapp-hero"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Apply on WhatsApp
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="text-base font-semibold px-8 min-w-[240px] bg-background/50 backdrop-blur-md"
+              onClick={handlePerformanceClick}
+              data-testid="button-submit-performance-hero"
+            >
+              <FileText className="w-5 h-5" />
+              Submit Verified Performance
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8 max-w-2xl mx-auto">
+            <div className="p-6 rounded-lg bg-card/50 backdrop-blur-sm border border-card-border">
+              <div className="text-3xl font-bold text-primary font-mono">$100,000</div>
+              <div className="text-sm text-muted-foreground mt-1">Funded Account</div>
+            </div>
+            <div className="p-6 rounded-lg bg-card/50 backdrop-blur-sm border border-card-border">
+              <div className="text-3xl font-bold text-primary font-mono">25%</div>
+              <div className="text-sm text-muted-foreground mt-1">Profit Share</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+export default function WhoWeAre() {
+  return (
+    <section className="py-20 md:py-24 bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+            Who We Are
+          </h2>
+          <p className="text-lg md:text-xl text-foreground leading-relaxed">
+            <span className="font-semibold text-primary">Stimulate Trading</span> partners with highly skilled XAUUSD traders and provides them with{" "}
+            <span className="font-semibold">$100K+ funded accounts</span> under strict prop-firm risk rules. We only work with{" "}
+            <span className="font-semibold">verified traders</span> who demonstrate{" "}
+            <span className="font-semibold">consistent profitability</span> and{" "}
+            <span className="font-semibold">disciplined risk management</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Banknote, TrendingUp, CalendarDays, ArrowUpRight, Shield, Globe } from "lucide-react";
+
+const offerings = [
+  {
+    icon: Banknote,
+    title: "$100,000 Prop Account",
+    description: "Trade with substantial capital on leading prop firm platforms"
+  },
+  {
+    icon: TrendingUp,
+    title: "25% Profit Share",
+    description: "Keep a quarter of all profits you generate consistently"
+  },
+  {
+    icon: CalendarDays,
+    title: "Monthly Payouts",
+    description: "Receive your share every month with transparent reporting"
+  },
+  {
+    icon: ArrowUpRight,
+    title: "Long-term Scaling Opportunity",
+    description: "Proven traders scale up to $200K-$500K accounts"
+  },
+  {
+    icon: Shield,
+    title: "Fully Funded Evaluation-Free Capital",
+    description: "No evaluation required, zero upfront fees for qualified traders"
+  },
+  {
+    icon: Globe,
+    title: "Work Independently From Anywhere",
+    description: "Trade independently on your schedule, from any location"
+  }
+];
+
+export default function OfferingsGrid() {
+  return (
+    <section className="py-20 md:py-24 bg-card">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="text-center space-y-4 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+            What We Offer
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Premium benefits for verified traders who meet our standards
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {offerings.map((offering, index) => {
+            const Icon = offering.icon;
+            return (
+              <Card 
+                key={index} 
+                className="hover-elevate transition-all duration-300 bg-background border-card-border"
+                data-testid={`card-offering-${index}`}
+              >
+                <CardContent className="p-6 space-y-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">
+                    {offering.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {offering.description}
+                  </p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle2, AlertTriangle } from "lucide-react";
+
+const requirements = [
+  "Minimum 4–6 months verified live performance",
+  "Gold (XAUUSD) trading expertise required",
+  "Can consistently target 8–12% monthly",
+  "Drawdown controlled within prop firm rules",
+  "Preferably share MT4/MT5 Investor Login",
+  "Proof of payouts is a major advantage",
+  "No demo/myfxbook screenshots accepted without verification"
+];
+
+export default function RequirementsChecklist() {
+  return (
+    <section className="py-20 md:py-24 bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center space-y-4 mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/20">
+              <AlertTriangle className="w-4 h-4 text-destructive" />
+              <span className="text-sm font-semibold text-destructive uppercase tracking-wide">
+                Strict Selection Criteria
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+              Only Apply If You Meet These Requirements
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              We maintain high standards to ensure mutual success
+            </p>
+          </div>
+          
+          <Card className="border-card-border bg-card">
+            <CardContent className="p-8 md:p-12">
+              <div className="space-y-4">
+                {requirements.map((requirement, index) => (
+                  <div 
+                    key={index}
+                    className="flex gap-4 items-start"
+                    data-testid={`requirement-${index}`}
+                  >
+                    <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                    <p className="text-lg text-foreground leading-relaxed">
+                      {requirement}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { MessageCircle } from "lucide-react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Click the WhatsApp button",
+    description: "Initiate contact through our official WhatsApp channel"
+  },
+  {
+    number: "02",
+    title: "Share your investor login OR verified P&L statements",
+    description: "Provide MT4/MT5 investor credentials or verified trading statements"
+  },
+  {
+    number: "03",
+    title: "Our team reviews performance",
+    description: "We analyze win rate, drawdown, risk management, and consistency"
+  },
+  {
+    number: "04",
+    title: "Selected traders get onboarding + contract",
+    description: "Approved traders receive full onboarding and partnership agreement"
+  },
+  {
+    number: "05",
+    title: "Start managing $100K account",
+    description: "Begin trading with full capital allocation and profit sharing"
+  }
+];
+
+export default function HowToApply() {
+  const handleWhatsAppClick = () => {
+    window.open("https://wa.me/919319917806", "_blank");
+  };
+
+  return (
+    <section className="py-20 md:py-24 bg-card">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="text-center space-y-4 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+            How to Apply
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            A simple 5-step process to get started
+          </p>
+        </div>
+        
+        <div className="max-w-3xl mx-auto space-y-6">
+          {steps.map((step, index) => (
+            <Card 
+              key={index}
+              className="hover-elevate transition-all duration-300 bg-background border-card-border"
+              data-testid={`step-card-${index}`}
+            >
+              <CardContent className="p-6 md:p-8">
+                <div className="flex gap-6 items-start">
+                  <div className="text-5xl md:text-6xl font-bold text-primary/20 font-mono flex-shrink-0">
+                    {step.number}
+                  </div>
+                  <div className="space-y-2 flex-1">
+                    <h3 className="text-xl md:text-2xl font-semibold text-foreground">
+                      {step.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        
+        <div className="text-center mt-12">
+          <Button 
+            size="lg"
+            className="text-base font-semibold px-8"
+            onClick={handleWhatsAppClick}
+            data-testid="button-apply-now"
+          >
+            <MessageCircle className="w-5 h-5" />
+            Apply Now on WhatsApp
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Shield, Zap, Users, TrendingUp, Focus } from "lucide-react";
+
+const benefits = [
+  {
+    icon: Shield,
+    title: "Capital Provided by Leading Prop Firms",
+    description: "Trade with capital backed by established and reputable prop trading firms"
+  },
+  {
+    icon: Zap,
+    title: "Zero Evaluation, Zero Upfront Fees",
+    description: "Skip the lengthy evaluation process—qualified traders get instant access without any costs"
+  },
+  {
+    icon: Users,
+    title: "Instant Onboarding for Verified Traders",
+    description: "Fast-track approval and onboarding process for traders with verified performance"
+  },
+  {
+    icon: TrendingUp,
+    title: "Long-term Scaling to $200K–$500K",
+    description: "Consistent performers get account size increases, maximizing earning potential"
+  },
+  {
+    icon: Focus,
+    title: "You Focus on Trading—We Handle Compliance",
+    description: "Focus solely on your trading while we manage compliance and risk framework"
+  }
+];
+
+export default function WhyChooseUs() {
+  return (
+    <section className="py-20 md:py-24 bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="text-center space-y-4 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+            Why Traders Choose Us
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Focus on trading while we handle compliance and risk framework
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {benefits.map((benefit, index) => {
+            const Icon = benefit.icon;
+            return (
+              <Card 
+                key={index}
+                className="hover-elevate transition-all duration-300 bg-card border-card-border"
+                data-testid={`benefit-card-${index}`}
+              >
+                <CardContent className="p-8">
+                  <div className="flex gap-4 items-start">
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-xl font-semibold text-foreground">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+import { Badge } from "@/components/ui/badge";
+import { ShieldCheck, FileCheck, Award } from "lucide-react";
+
+const badges = [
+  { icon: ShieldCheck, text: "Strict Risk Management Rules Apply" },
+  { icon: FileCheck, text: "All Performance Must Be Verified" },
+  { icon: Award, text: "We Only Onboard Real, Consistent Traders" }
+];
+
+const propFirms = ["FTMO", "MFF", "Funding Pips", "The5ers"];
+
+export default function TrustBadges() {
+  return (
+    <section className="py-20 md:py-24 bg-card border-y border-border">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="text-center space-y-12">
+          <div>
+            <h3 className="text-lg font-semibold text-muted-foreground uppercase tracking-wide mb-6">
+              Partnered with Leading Prop Firms
+            </h3>
+            <div className="flex flex-wrap justify-center items-center gap-8">
+              {propFirms.map((firm, index) => (
+                <div 
+                  key={index}
+                  className="text-2xl font-bold text-foreground/40 hover:text-foreground/60 transition-colors"
+                  data-testid={`prop-firm-${index}`}
+                >
+                  {firm}
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {badges.map((badge, index) => {
+              const Icon = badge.icon;
+              return (
+                <Badge 
+                  key={index}
+                  variant="outline"
+                  className="px-4 py-2 text-sm bg-background/50 backdrop-blur-sm"
+                  data-testid={`trust-badge-${index}`}
+                >
+                  <Icon className="w-4 h-4 mr-2" />
+                  {badge.text}
+                </Badge>
+              );
+            })}
+          </div>
+          
+          <div className="text-sm text-muted-foreground uppercase tracking-wide font-semibold">
+            Prop Firm Compliance Standards Enforced
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+import { Button } from "@/components/ui/button";
+import { MessageCircle, FileText } from "lucide-react";
+
+export default function FinalCTA() {
+  const handleWhatsAppClick = () => {
+    window.open("https://wa.me/919319917806", "_blank");
+  };
+
+  const handlePerformanceClick = () => {
+    window.open("https://wa.me/919319917806?text=I%20want%20to%20submit%20my%20verified%20performance", "_blank");
+  };
+
+  return (
+    <section className="py-24 md:py-32 bg-gradient-to-b from-background to-card">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="max-w-3xl mx-auto text-center space-y-8">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+            Ready to Trade a <span className="text-primary">$100K</span> Funded Account?
+          </h2>
+          
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
+            If you're a consistently profitable Gold trader, we want to work with you.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+            <Button 
+              size="lg"
+              className="text-base font-semibold px-8 min-w-[240px]"
+              onClick={handleWhatsAppClick}
+              data-testid="button-whatsapp-final"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Apply via WhatsApp
+            </Button>
+            <Button 
+              size="lg"
+              variant="outline"
+              className="text-base font-semibold px-8 min-w-[240px]"
+              onClick={handlePerformanceClick}
+              data-testid="button-submit-pl-final"
+            >
+              <FileText className="w-5 h-5" />
+              Send Verified P&L
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
